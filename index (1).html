@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Museum of Learning | Evidence of Learning Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#fbf6ea; --paper:#fffdf6; --sage:#d3e3c7; --sage-d:#7fa17a; --blush:#f6d3d8; --blush-d:#d98a9b;
+  --lav:#e1d9f1; --butter:#f8e7a6; --ink:#4a3f3a; --green:#3f5a3d; --line:#b9a98f;
+  --pix:'Press Start 2P',monospace; --body:'Lora',Georgia,serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--ink);font:17px/1.7 var(--body);min-height:100vh;
+  background-image:radial-gradient(var(--sage) 1.5px,transparent 1.5px);background-size:28px 28px}
+h1,h2,h3{font-family:var(--pix);font-weight:400;line-height:1.5;color:var(--green);margin:0}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--blush-d);outline-offset:2px}
+.sr{position:absolute;left:-9999px}
+/* pixel border helper */
+.px{background:var(--paper);border:4px solid var(--ink);box-shadow:4px 4px 0 var(--sage-d);border-radius:0}
+.btn{font-family:var(--pix);font-size:12px;background:var(--butter);color:var(--ink);border:4px solid var(--ink);padding:14px 18px;box-shadow:4px 4px 0 var(--ink);transition:transform .08s}
+.btn:hover{background:var(--blush)} .btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
+section.room{display:none;max-width:1000px;margin:0 auto;padding:96px 20px 120px;position:relative}
+section.room.on{display:block}
+/* top nav */
+#nav{display:none;position:fixed;top:0;left:0;right:0;z-index:20;background:var(--paper);border-bottom:4px solid var(--ink);padding:10px 16px;justify-content:space-between;align-items:center;gap:10px}
+#nav.on{display:flex}
+#nav .brand{font-family:var(--pix);font-size:11px;color:var(--green)}
+#nav ul{list-style:none;margin:0;padding:0;display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+#nav a{font-family:var(--pix);font-size:9px;text-decoration:none;color:var(--ink);padding:8px 9px;border:3px solid transparent;display:block}
+#nav a:hover{background:var(--blush)} #nav a.cur{background:var(--butter);border-color:var(--ink)}
+/* intro */
+#intro{min-height:100vh;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30px 20px;background:linear-gradient(var(--blush),var(--cream) 55%,var(--sage))}
+#intro.on{display:flex}
+#intro h1{font-size:clamp(16px,3.4vw,28px);margin:26px 0 10px}
+#intro p{max-width:520px;margin:0 0 26px}
+.cat{display:inline-block;position:relative;line-height:0}
+.cat .fl{position:absolute;right:-26px;bottom:2px}
+.bob{animation:bob 1.2s steps(2) infinite}
+@keyframes bob{50%{transform:translateY(-6px)}}
+/* lobby */
+.mural{position:relative;height:clamp(220px,38vw,380px);border:4px solid var(--ink);box-shadow:4px 4px 0 var(--sage-d);overflow:hidden;
+  background:linear-gradient(135deg,var(--lav),var(--blush) 50%,var(--butter));display:grid;place-items:center;text-align:center}
+.mural img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.mural .ph{padding:20px;font-size:14px;max-width:420px}
+.mural .title{position:absolute;left:0;right:0;bottom:0;background:rgba(255,253,246,.92);border-top:4px solid var(--ink);padding:14px 18px;text-align:left}
+.title h1{font-size:clamp(14px,2.6vw,22px)} .title p{margin:6px 0 0;font-style:italic}
+.cols{display:grid;grid-template-columns:1.2fr 1fr;gap:22px;margin-top:28px}
+.card{padding:22px} .card h2{font-size:13px;margin-bottom:12px}
+.owner{background:var(--sage)} .purpose{background:var(--paper)}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:22px}
+.facts div{background:var(--lav);border:4px solid var(--ink);padding:12px;text-align:center;font-size:14px}
+.facts b{display:block;font-family:var(--pix);font-size:16px;color:var(--green);margin-bottom:4px;font-weight:400}
+.contents{margin:0;padding-left:0;list-style:none}
+.contents li{padding:8px 0;border-bottom:2px dashed var(--line)} .contents li:last-child{border:0}
+.contents small{display:block;font-size:13px;opacity:.8}
+/* instructions: the emphasized block */
+.how{margin-top:34px;background:var(--butter);border:5px solid var(--ink);box-shadow:6px 6px 0 var(--blush-d);padding:26px}
+.how h2{font-size:15px;margin-bottom:6px} .how>p{margin:0 0 14px;font-weight:600}
+.how ol{margin:0;padding-left:0;list-style:none;counter-reset:s}
+.how li{counter-increment:s;position:relative;padding:8px 0 8px 52px;font-size:17px}
+.how li::before{content:counter(s);position:absolute;left:0;top:6px;width:34px;height:34px;background:var(--ink);color:var(--butter);font-family:var(--pix);font-size:13px;display:grid;place-items:center}
+.how strong{background:var(--paper);padding:0 5px}
+/* map */
+#map{position:relative;height:460px;margin-top:22px;background:var(--sage);border:5px solid var(--ink);box-shadow:6px 6px 0 var(--sage-d);overflow:hidden;
+  background-image:linear-gradient(90deg,rgba(255,255,255,.35) 2px,transparent 2px),linear-gradient(rgba(255,255,255,.35) 2px,transparent 2px);background-size:32px 32px}
+#map::before{content:"";position:absolute;left:47%;width:6%;top:0;bottom:0;background:var(--butter);opacity:.7}
+.tile{position:absolute;width:40%;height:35%;background:var(--paper);border:4px solid var(--ink);padding:10px 12px;text-align:left;color:var(--ink);box-shadow:3px 3px 0 var(--ink)}
+.tile:hover,.tile:focus-visible{background:var(--blush)}
+.tile .n{display:inline-grid;place-items:center;width:30px;height:30px;background:var(--ink);color:var(--butter);font-family:var(--pix);font-size:12px;margin-bottom:6px}
+.tile b{display:block;font-family:var(--pix);font-weight:400;font-size:11px;color:var(--green);line-height:1.5}
+.tile span.s{display:block;font-size:13px;line-height:1.3;margin-top:4px}
+.t1{left:4%;top:4%}.t2{right:4%;top:4%}.t3{left:4%;top:44%}.t4{right:4%;top:44%}
+.t0{left:30%;width:40%;height:12%;bottom:3%;top:auto;background:var(--lav);padding:6px 12px;text-align:center}
+.t0 b{font-size:10px;line-height:2}
+#walker{position:absolute;z-index:5;transition:left .9s steps(14),top .9s steps(14);pointer-events:none}
+/* rooms */
+.rhead{margin-bottom:26px;padding:22px;background:var(--lav)}
+.rhead h1{font-size:clamp(15px,3vw,24px)} .rhead p{margin:8px 0 0;font-style:italic}
+.back{margin-top:44px}
+.note{background:var(--blush);border:3px dashed var(--ink);padding:12px 16px;font-size:15px;margin:0 0 20px}
+table{width:100%;border-collapse:collapse;background:var(--paper);font-size:15px}
+th,td{border:3px solid var(--ink);padding:10px;text-align:left} th{background:var(--sage);font-family:var(--pix);font-weight:400;font-size:10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:20px}
+.placard{padding:0;overflow:hidden}
+.placard .art{height:160px;background:var(--blush);border-bottom:4px solid var(--ink);display:grid;place-items:center;font-size:14px}
+.placard .art img{width:100%;height:100%;object-fit:cover}
+.placard .txt{padding:14px;background:var(--paper)}
+.placard h3{font-size:11px;margin-bottom:8px} .placard p{margin:4px 0;font-size:14px;line-height:1.5}
+.tag{display:inline-block;background:var(--lav);border:2px solid var(--ink);font-size:12px;padding:0 8px;margin-bottom:8px}
+.entry{padding:20px;margin-bottom:20px} .entry h3{font-size:12px;margin-bottom:10px}
+.entry dl{display:grid;grid-template-columns:150px 1fr;gap:6px 14px;margin:0;font-size:15px} .entry dt{font-weight:600} .entry dd{margin:0}
+.pillar{padding:20px;margin-bottom:20px} .pillar h2{font-size:12px;margin-bottom:10px}
+/* decoration */
+.deco{position:absolute;pointer-events:none;line-height:0;opacity:.95}
+#petals{position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden}
+#petals i{position:absolute;top:-20px;width:10px;height:10px;background:var(--blush-d);opacity:.7;animation:fall linear infinite}
+@keyframes fall{to{transform:translate(60px,110vh) rotate(300deg)}}
+/* audio controls */
+#ctl{position:fixed;right:12px;bottom:12px;z-index:30;display:none;gap:6px}
+#ctl.on{display:flex}
+#ctl button{background:var(--paper);border:3px solid var(--ink);box-shadow:3px 3px 0 var(--ink);padding:6px 10px;font-size:18px}
+#ctl button[aria-pressed=false]{opacity:.45}
+@media(max-width:720px){
+  .cols{grid-template-columns:1fr} .facts{grid-template-columns:1fr}
+  #nav{flex-direction:column;align-items:flex-start} #nav a{font-size:8px;padding:6px}
+  section.room{padding-top:130px}
+  #map{height:520px} .tile b{font-size:9px} .tile span.s{font-size:11px}
+  .entry dl{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<header id="nav">
+  <span class="brand">Museum of Learning</span>
+  <nav aria-label="Museum rooms"><ul id="navlist"></ul></nav>
+</header>
+
+<div id="petals" aria-hidden="true"></div>
+
+<!-- INTRO: the cat greets you before the lobby -->
+<section id="intro" class="room on" style="max-width:none">
+  <div class="cat bob" id="introcat"></div>
+  <h1>Welcome to the Museum of Learning</h1>
+  <p>I’m your guide. Follow me inside to see what I learned from my field experience.</p>
+  <button class="btn" id="enter">Enter the museum</button>
+  <p style="margin-top:20px;font-size:14px">Tip: this site has soft sound and music. You can switch them off anytime.</p>
+</section>
+
+<!-- LOBBY = Welcome page -->
+<section id="lobby" class="room">
+  <div class="mural">
+    <img src="images/mural.jpg" alt="Mural of my field experience" onerror="this.remove()">
+    <div class="ph">Put your mural image at <code>images/mural.jpg</code></div>
+    <div class="title">
+      <h1>[Portfolio Title]</h1>
+      <p>An Evidence of Learning Portfolio · [Course code, Semester, School Year]</p>
+    </div>
+  </div>
+
+  <div class="cols">
+    <div class="card px owner">
+      <h2>Hello, I’m [Your Name]</h2>
+      <p>[Year and program]. I am a future educator, and this museum is my collection of what I observed and realized during my field experience. Write 3 to 4 personal, professional sentences here: who you are and why you chose to teach.</p>
+    </div>
+    <div class="card px purpose">
+      <h2>Why this museum exists</h2>
+      <p>This e-portfolio is my evidence of learning. It brings together the classes I observed, my discussions with peers, and the trends and issues I read about, with my reflections on each.</p>
+    </div>
+  </div>
+
+  <div class="facts" aria-label="Field experience highlights">
+    <div><b>[ # ]</b>classes observed</div>
+    <div><b>[ # ]</b>subjects and teachers</div>
+    <div><b>[ # ]</b>artifacts collected</div>
+  </div>
+
+  <div class="card px" style="margin-top:22px">
+    <h2>What’s inside</h2>
+    <ul class="contents">
+      <li><b>Gallery Directory</b><small>Summary of classes observed</small></li>
+      <li><b>Visitor’s Log</b><small>Completeness of observation logs</small></li>
+      <li><b>Exhibit Hall</b><small>Collection of artifacts</small></li>
+      <li><b>Curator’s Notes</b><small>Reflective commentary</small></li>
+    </ul>
+  </div>
+
+  <div class="how" id="how">
+    <h2>How to tour the museum</h2>
+    <p>Read this first. It takes less than a minute.</p>
+    <ol>
+      <li>Find the <strong>museum map</strong> just below this box.</li>
+      <li>Click a <strong>numbered room</strong> on the map. My cat guide will walk you there.</li>
+      <li>For the best flow, go in order: <strong>1 Gallery Directory, 2 Visitor’s Log, 3 Exhibit Hall, 4 Curator’s Notes</strong>.</li>
+      <li>In every room, press <strong>Back to the Map</strong> to return here, or use the <strong>menu at the top right</strong> to jump anywhere.</li>
+      <li>Use the buttons at the bottom right to turn <strong>music, sound effects, and falling petals</strong> on or off.</li>
+    </ol>
+  </div>
+
+  <h2 style="margin-top:36px;font-size:14px">Museum map</h2>
+  <div id="map">
+    <button class="tile t1" data-go="directory"><span class="n">1</span><b>Gallery Directory</b><span class="s">Summary of classes observed</span></button>
+    <button class="tile t2" data-go="log"><span class="n">2</span><b>Visitor’s Log</b><span class="s">Completeness of observation logs</span></button>
+    <button class="tile t3" data-go="exhibits"><span class="n">3</span><b>Exhibit Hall</b><span class="s">Collection of artifacts</span></button>
+    <button class="tile t4" data-go="notes"><span class="n">4</span><b>Curator’s Notes</b><span class="s">Reflective commentary</span></button>
+    <div class="tile t0" id="lobbytile"><b>You are here: Lobby</b></div>
+    <div id="walker"></div>
+  </div>
+</section>
+
+<!-- ROOM 1 -->
+<section id="directory" class="room">
+  <div class="rhead px"><h1>Gallery Directory</h1><p>Summary of classes observed</p></div>
+  <p class="note">Rubric reminder: organize by date, subject, teacher, section, and learning task (LT), spread across the whole semester.</p>
+  <div style="overflow-x:auto">
+  <table>
+    <thead><tr><th>Date</th><th>Subject</th><th>Teacher</th><th>Section</th><th>Learning task</th></tr></thead>
+    <tbody>
+      <tr><td>[Date]</td><td>[Subject]</td><td>[Teacher]</td><td>[Section]</td><td>[LT 1]</td></tr>
+      <tr><td>[Date]</td><td>[Subject]</td><td>[Teacher]</td><td>[Section]</td><td>[LT 2]</td></tr>
+    </tbody>
+  </table></div>
+  <button class="btn back" data-map>← Back to the Map</button>
+</section>
+
+<!-- ROOM 2 -->
+<section id="log" class="room">
+  <div class="rhead px"><h1>Visitor’s Log</h1><p>Completeness of observation logs</p></div>
+  <p class="note">Rubric reminder: one detailed entry per observation, with every required component present.</p>
+  <article class="entry px">
+    <h3>Observation 1: [Subject, Date]</h3>
+    <dl>
+      <dt>Teacher and section</dt><dd>[ ]</dd>
+      <dt>Learning task</dt><dd>[ ]</dd>
+      <dt>What happened</dt><dd>[Classroom dynamics]</dd>
+      <dt>Instructional details</dt><dd>[Specific strategies, tools, student behavior]</dd>
+      <dt>Link to full log</dt><dd>[Link or embedded file]</dd>
+    </dl>
+  </article>
+  <button class="btn back" data-map>← Back to the Map</button>
+</section>
+
+<!-- ROOM 3 -->
+<section id="exhibits" class="room">
+  <div class="rhead px"><h1>Exhibit Hall</h1><p>Collection of artifacts</p></div>
+  <p class="note">Rubric reminder: each artifact needs a clear description (context and purpose) and a reason it was chosen.</p>
+  <div class="grid">
+    <article class="placard px">
+      <div class="art"><img src="images/artifact1.jpg" alt="" onerror="this.remove()"><span>[Artifact image]</span></div>
+      <div class="txt"><span class="tag">[Category]</span><h3>[Artifact title]</h3>
+        <p><b>What it is:</b> [Description and where it came from]</p>
+        <p><b>Why it’s here:</b> [Reason for inclusion]</p></div>
+    </article>
+    <article class="placard px">
+      <div class="art"><span>[Artifact image]</span></div>
+      <div class="txt"><span class="tag">[Category]</span><h3>[Artifact title]</h3>
+        <p><b>What it is:</b> [ ]</p><p><b>Why it’s here:</b> [ ]</p></div>
+    </article>
+  </div>
+  <button class="btn back" data-map>← Back to the Map</button>
+</section>
+
+<!-- ROOM 4 -->
+<section id="notes" class="room">
+  <div class="rhead px"><h1>Curator’s Notes</h1><p>Reflective commentary</p></div>
+  <p class="note">Rubric reminder: connect artifacts to your observations and pedagogical theories, show critical thinking, and state your plan for growth.</p>
+  <article class="pillar px"><h2>What the artifacts taught me</h2><p>[Connect specific artifacts to your learning]</p></article>
+  <article class="pillar px"><h2>Theory meets practice</h2><p>[Cite pedagogical theories and tie them to what you saw]</p></article>
+  <article class="pillar px"><h2>Questions I’m still asking</h2><p>[Critical thinking and self-awareness]</p></article>
+  <article class="pillar px"><h2>The teacher I’m becoming</h2><p>[Vision for future professional development]</p></article>
+  <button class="btn back" data-map>← Back to the Map</button>
+</section>
+
+<div id="ctl">
+  <button id="bMusic" aria-pressed="false" aria-label="Toggle music" title="Music">♪</button>
+  <button id="bSfx" aria-pressed="true" aria-label="Toggle sound effects" title="Sound effects">🔔</button>
+  <button id="bPetal" aria-pressed="true" aria-label="Toggle falling petals" title="Petals">🌸</button>
+</div>
+
+<script>
+/* ---------- pixel sprites (edit these rows to redraw the cat or flower) ---------- */
+const SP={
+ cat:{pal:{o:'#5a4a42',c:'#f3cfa3',w:'#fff8ec',p:'#f2a0b4',e:'#3b2f2a'},rows:[
+ "...oo......oo...",
+ "..opco....ocpo..",
+ "..occccccccccco.",
+ ".occccccccccccco",
+ ".occeccccccecco.",
+ ".occcccppccccco.",
+ "..occcwwwwccco..",
+ "...oooooooooo...",
+ "...occcccccco...",
+ "...occwwwwcco...",
+ "...occcccccco...",
+ "...ooccccccoo...",
+ "....oo....oo...."]},
+ flower:{pal:{p:'#f2a0b4',y:'#f6d56a',g:'#7aa874'},rows:[
+ "..ppp..",".ppypp.",".pyyyp.",".ppypp.","..ppp..","...g...","..gg...","...g...","...g..."]}
+};
+function sprite(n,px){const s=SP[n],W=Math.max(...s.rows.map(r=>r.length));let r='';
+ s.rows.forEach((row,y)=>[...row].forEach((ch,x)=>{if(s.pal[ch])r+=`<rect x="${x}" y="${y}" width="1" height="1" fill="${s.pal[ch]}"/>`}));
+ return `<svg viewBox="0 0 ${W} ${s.rows.length}" width="${W*px}" height="${s.rows.length*px}" shape-rendering="crispEdges" aria-hidden="true">${r}</svg>`}
+const catHTML=px=>sprite('cat',px)+`<span class="fl">${sprite('flower',Math.max(2,px*.6))}</span>`;
+document.getElementById('introcat').innerHTML=catHTML(12);
+const walker=document.getElementById('walker');walker.innerHTML=`<span class="cat">${catHTML(3)}</span>`;
+
+/* ---------- flower decoration in every room ---------- */
+document.querySelectorAll('section.room:not(#intro)').forEach(s=>{
+ [['left:6px;top:70px',0],['right:6px;top:70px;transform:scaleX(-1)',60],['left:6px;bottom:20px',140],['right:6px;bottom:20px',300]].forEach(([pos,h])=>{
+  const d=document.createElement('span');d.className='deco';d.style.cssText=pos+';filter:hue-rotate('+h+'deg)';d.innerHTML=sprite('flower',5);s.appendChild(d)})});
+
+/* ---------- rooms & navigation ---------- */
+const ROOMS=[['lobby','Lobby'],['directory','1 Directory'],['log','2 Log'],['exhibits','3 Exhibits'],['notes','4 Notes']];
+const nav=document.getElementById('nav'),navlist=document.getElementById('navlist');
+ROOMS.forEach(([id,l])=>{const li=document.createElement('li');li.innerHTML=`<a href="#${id}" data-id="${id}">${l}</a>`;navlist.appendChild(li)});
+let entered=false;
+function go(id,toMap){
+ if(!entered)id='intro';
+ document.querySelectorAll('section.room').forEach(s=>s.classList.toggle('on',s.id===id));
+ nav.classList.toggle('on',id!=='intro');document.getElementById('ctl').classList.toggle('on',entered);
+ navlist.querySelectorAll('a').forEach(a=>a.classList.toggle('cur',a.dataset.id===id));
+ document.getElementById('petals').style.display=(id==='lobby'&&petalsOn)?'block':'none';
+ if(id==='lobby')requestAnimationFrame(()=>{placeWalker(document.getElementById('lobbytile'));if(toMap)document.getElementById('map').scrollIntoView({behavior:'smooth',block:'center'})});
+ else window.scrollTo(0,0);
+ if(location.hash!=='#'+id&&id!=='intro')history.replaceState(null,'','#'+id);
+}
+function placeWalker(el){const m=document.getElementById('map').getBoundingClientRect(),r=el.getBoundingClientRect();
+ walker.style.left=(r.left-m.left+r.width/2-30)+'px';walker.style.top=(r.bottom-m.top-walker.offsetHeight-6)+'px'}
+document.querySelectorAll('.tile[data-go]').forEach(t=>t.addEventListener('click',()=>{
+ sfx('walk');placeWalker(t);setTimeout(()=>{sfx('door');go(t.dataset.go)},1000)}));
+document.querySelectorAll('[data-map]').forEach(b=>b.addEventListener('click',()=>{sfx('click');go('lobby',true)}));
+navlist.addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;e.preventDefault();sfx('click');go(a.dataset.id)});
+window.addEventListener('hashchange',()=>{const id=location.hash.slice(1);if(ROOMS.some(r=>r[0]===id))go(id)});
+window.addEventListener('resize',()=>{if(document.getElementById('lobby').classList.contains('on'))placeWalker(document.getElementById('lobbytile'))});
+
+/* ---------- sound (all generated in code, no audio files needed) ---------- */
+let ctx,sfxOn=true,musicOn=false,musicTimer,step=0;
+function tone(f,d=.1,type='square',v=.04,t0=0){if(!ctx)return;const o=ctx.createOscillator(),g=ctx.createGain(),t=ctx.currentTime+t0;
+ o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(ctx.destination);o.start(t);o.stop(t+d)}
+function sfx(k){if(!sfxOn)return;
+ if(k==='click')tone(880,.08);
+ if(k==='hover')tone(660,.04,'square',.02);
+ if(k==='walk')[0,1,2,3,4,5].forEach(i=>tone(400+(i%2)*80,.08,'square',.03,i*.15));
+ if(k==='door'){tone(784,.15,'triangle',.06);tone(1047,.25,'triangle',.06,.12)}}
+document.addEventListener('mouseover',e=>{if(e.target.closest('.tile,.btn,#nav a'))sfx('hover')});
+const MEL=[523,659,784,659,587,698,880,698,494,587,784,587,523,659,784,1047];
+function startMusic(){clearInterval(musicTimer);musicTimer=setInterval(()=>{tone(MEL[step%16],.9,'triangle',.035);if(step%4===0)tone(MEL[step%16]/2,1.6,'sine',.03);step++},450)}
+function setPressed(id,on){document.getElementById(id).setAttribute('aria-pressed',on)}
+document.getElementById('bMusic').onclick=()=>{musicOn=!musicOn;setPressed('bMusic',musicOn);musicOn?startMusic():clearInterval(musicTimer)};
+document.getElementById('bSfx').onclick=()=>{sfxOn=!sfxOn;setPressed('bSfx',sfxOn)};
+let petalsOn=true;
+document.getElementById('bPetal').onclick=()=>{petalsOn=!petalsOn;setPressed('bPetal',petalsOn);document.getElementById('petals').style.display=petalsOn&&document.getElementById('lobby').classList.contains('on')?'block':'none'};
+const pet=document.getElementById('petals');
+for(let i=0;i<14;i++){const p=document.createElement('i');p.style.cssText=`left:${Math.random()*100}%;animation-duration:${9+Math.random()*8}s;animation-delay:-${Math.random()*14}s;background:${['#f2a0b4','#e1d9f1','#f8e7a6'][i%3]}`;pet.appendChild(p)}
+
+/* ---------- enter ---------- */
+document.getElementById('enter').onclick=()=>{
+ ctx=new (window.AudioContext||window.webkitAudioContext)();entered=true;sfx('door');
+ musicOn=true;setPressed('bMusic',true);startMusic();go('lobby')};
+</script>
+</body>
+</html>
