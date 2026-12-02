@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Library of Learning | Evidence of Learning Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#fbf6ea; --paper:#fffdf6; --sage:#d3e3c7; --sage-d:#7fa17a; --blush:#f6d3d8; --blush-d:#d98a9b;
+  --lav:#e1d9f1; --butter:#f8e7a6; --ink:#4a3f3a; --green:#3f5a3d; --line:#b9a98f; --wood:#c9a27e; --wood-l:#efe0cb;
+  --pix:'Press Start 2P',monospace; --body:'Lora',Georgia,serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--ink);font:17px/1.7 var(--body);min-height:100vh;
+  background-image:radial-gradient(var(--sage) 1.5px,transparent 1.5px);background-size:28px 28px}
+h1,h2,h3{font-family:var(--pix);font-weight:400;line-height:1.5;color:var(--green);margin:0}
+button{font:inherit;cursor:pointer;color:inherit}
+:focus-visible{outline:3px solid var(--blush-d);outline-offset:2px}
+.px{background:var(--paper);border:4px solid var(--ink);box-shadow:4px 4px 0 var(--sage-d)}
+.btn{font-family:var(--pix);font-size:12px;background:var(--butter);color:var(--ink);border:4px solid var(--ink);padding:14px 18px;box-shadow:4px 4px 0 var(--ink);transition:transform .08s}
+.btn:hover{background:var(--blush)} .btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
+.btns{display:flex;gap:14px;flex-wrap:wrap;margin-top:44px}
+section.room{display:none;max-width:1000px;margin:0 auto;padding:96px 20px 120px;position:relative}
+section.room.on{display:block}
+
+/* top nav */
+#nav{display:none;position:fixed;top:0;left:0;right:0;z-index:20;background:var(--paper);border-bottom:4px solid var(--ink);padding:10px 16px;justify-content:space-between;align-items:center;gap:10px}
+#nav.on{display:flex}
+#nav .brand{font-family:var(--pix);font-size:11px;color:var(--green)}
+#nav ul{list-style:none;margin:0;padding:0;display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+#nav a{font-family:var(--pix);font-size:9px;text-decoration:none;color:var(--ink);padding:8px 9px;border:3px solid transparent;display:block}
+#nav a:hover{background:var(--blush)} #nav a.cur{background:var(--butter);border-color:var(--ink)}
+
+/* intro */
+#intro{min-height:100vh;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30px 20px;max-width:none;background:linear-gradient(var(--lav),var(--cream) 55%,var(--sage))}
+#intro.on{display:flex}
+#intro h1{font-size:clamp(16px,3.4vw,28px);margin:26px 0 10px}
+#intro p{max-width:520px;margin:0 0 26px}
+.worm{display:inline-block;line-height:0}
+.bob{animation:bob 1.2s steps(2) infinite}
+@keyframes bob{50%{transform:translateY(-6px)}}
+
+/* home */
+.mural{position:relative;height:clamp(220px,38vw,380px);border:4px solid var(--ink);box-shadow:4px 4px 0 var(--sage-d);overflow:hidden;
+  background:linear-gradient(135deg,var(--lav),var(--blush) 50%,var(--butter));display:grid;place-items:center;text-align:center}
+.mural img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.mural .ph{padding:20px;font-size:14px;max-width:420px}
+.mural .title{position:absolute;left:0;right:0;bottom:0;background:rgba(255,253,246,.92);border-top:4px solid var(--ink);padding:14px 18px;text-align:left}
+.title h1{font-size:clamp(14px,2.6vw,22px)} .title p{margin:6px 0 0;font-style:italic}
+.cols{display:grid;grid-template-columns:1.2fr 1fr;gap:22px;margin-top:28px}
+.card{padding:22px} .card h2{font-size:13px;margin-bottom:12px}
+.owner{background:var(--sage)}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:22px}
+.facts div{background:var(--lav);border:4px solid var(--ink);padding:12px;text-align:center;font-size:14px}
+.facts b{display:block;font-family:var(--pix);font-size:16px;color:var(--green);margin-bottom:4px;font-weight:400}
+.contents{margin:0;padding:0;list-style:none}
+.contents li{padding:8px 0;border-bottom:2px dashed var(--line)} .contents li:last-child{border:0}
+.contents small{display:block;font-size:13px;opacity:.85}
+.how{margin-top:34px;background:var(--butter);border:5px solid var(--ink);box-shadow:6px 6px 0 var(--blush-d);padding:26px}
+.how h2{font-size:15px;margin-bottom:6px} .how>p{margin:0 0 14px;font-weight:600}
+.how ol{margin:0;padding:0;list-style:none;counter-reset:s}
+.how li{counter-increment:s;position:relative;padding:8px 0 8px 52px}
+.how li::before{content:counter(s);position:absolute;left:0;top:6px;width:34px;height:34px;background:var(--ink);color:var(--butter);font-family:var(--pix);font-size:13px;display:grid;place-items:center}
+.how strong{background:var(--paper);padding:0 5px}
+
+/* bookshelf */
+#shelf{position:relative;margin-top:22px;padding:16px 16px 0;background:var(--wood-l);border:5px solid var(--ink);box-shadow:6px 6px 0 var(--sage-d);overflow:hidden}
+.srow{position:relative;height:150px;display:flex;align-items:flex-end;gap:4px;padding:0 6px;border-bottom:14px solid var(--wood);margin-bottom:14px;overflow:hidden}
+.bk{flex:0 1 var(--w);min-width:6px;height:var(--h);background:var(--c);border:3px solid var(--ink);border-bottom:0}
+.tile{flex:0 0 auto;width:clamp(150px,38vw,270px);height:132px;background:var(--paper);border:4px solid var(--ink);border-bottom:0;padding:10px 12px;text-align:left;box-shadow:inset -8px 0 0 var(--blush)}
+.tile:hover,.tile:focus-visible{background:var(--butter)}
+.tile .n{display:inline-grid;place-items:center;width:30px;height:30px;background:var(--ink);color:var(--butter);font-family:var(--pix);font-size:12px;margin-bottom:6px}
+.tile b{display:block;font-family:var(--pix);font-weight:400;font-size:11px;color:var(--green);line-height:1.5}
+.tile span.s{display:block;font-size:12px;line-height:1.3;margin-top:4px}
+#floor{position:relative;height:90px;margin:0 -16px;background:var(--sage);border-top:5px solid var(--ink);display:flex;align-items:flex-end;justify-content:flex-end;padding:0 16px 8px}
+#floor span{font-family:var(--pix);font-size:9px;color:var(--green);background:var(--paper);border:3px solid var(--ink);padding:4px 8px;position:relative;z-index:6}
+#walker{position:absolute;z-index:5;left:0;top:0;transition:left .9s steps(14),top .9s steps(14);pointer-events:none;line-height:0}
+
+/* rooms */
+.rhead{margin-bottom:26px;padding:22px;background:var(--lav)}
+.rhead h1{font-size:clamp(15px,3vw,24px)} .rhead p{margin:8px 0 0;font-style:italic}
+table{width:100%;border-collapse:collapse;background:var(--paper);font-size:15px}
+th,td{border:3px solid var(--ink);padding:10px;text-align:left} th{background:var(--sage);font-family:var(--pix);font-weight:400;font-size:10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:20px}
+.art,.stub{padding:0;overflow:hidden;text-align:left;width:100%}
+.art .img,.stub .img{height:150px;background:var(--blush);border-bottom:4px solid var(--ink);display:grid;place-items:center;font-size:14px;position:relative}
+.art .img img,.stub .img img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.art .txt,.stub .txt{padding:12px 14px;background:var(--paper)}
+.art h3{font-size:11px} .art:hover,.art:focus-visible{background:var(--butter)}
+.tag{display:inline-block;background:var(--lav);border:2px solid var(--ink);font-size:12px;padding:0 8px;margin-bottom:8px}
+.cardbtn{display:block;width:100%;text-align:left;padding:22px;background:var(--paper)}
+.cardbtn:hover,.cardbtn:focus-visible{background:var(--butter)}
+.cardbtn h2{font-size:13px;margin-bottom:8px} .cardbtn p{margin:0;font-size:15px}
+.stack{display:grid;gap:20px}
+.entry{padding:20px;margin-bottom:20px} .entry h3{font-size:12px;margin-bottom:10px}
+.entry dl{display:grid;grid-template-columns:150px 1fr;gap:6px 14px;margin:0;font-size:15px} .entry dt{font-weight:600} .entry dd{margin:0}
+.pillar{padding:22px;margin-bottom:20px} .pillar h2{font-size:12px;margin-bottom:10px}
+.detail .big{height:clamp(200px,40vw,380px);background:var(--blush);border:4px solid var(--ink);box-shadow:4px 4px 0 var(--sage-d);display:grid;place-items:center;position:relative;overflow:hidden}
+.detail .big img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:var(--paper)}
+.detail .info{padding:22px;margin-top:22px} .detail h3{font-size:13px;margin:0 0 10px}
+
+/* library details */
+.rhead{position:relative}
+.rhead::after{content:"";position:absolute;right:26px;top:-4px;width:24px;height:52px;background:var(--blush-d);clip-path:polygon(0 0,100% 0,100% 100%,50% 78%,0 100%)}
+.srow::after{content:attr(data-call);position:absolute;left:50%;bottom:-13px;transform:translateX(-50%);font-family:var(--pix);font-size:8px;color:var(--ink);background:var(--butter);border:2px solid var(--ink);padding:1px 8px;white-space:nowrap;z-index:2}
+.cardlabel{margin:22px 0 -10px;font-family:var(--pix);font-size:10px;color:var(--green);background:var(--butter);border:4px solid var(--ink);border-bottom:0;display:inline-block;padding:8px 12px;position:relative}
+.cardlabel+.facts{margin-top:0}
+.quiet{display:inline-block;margin:36px 0 0;font-family:var(--pix);font-size:10px;line-height:1.8;background:var(--paper);border:4px solid var(--ink);box-shadow:4px 4px 0 var(--blush-d);padding:10px 14px;color:var(--green)}
+.quiet small{display:block;font-family:var(--body);font-size:13px;color:var(--ink)}
+.introshelf{position:absolute;left:0;right:0;bottom:0;height:96px;display:flex;align-items:flex-end;gap:4px;padding:0 6px;border-bottom:16px solid var(--wood);background:rgba(239,224,203,.55);overflow:hidden}
+.callno{display:block;font-family:var(--pix);font-size:8px;color:var(--sage-d);margin-bottom:6px}
+#walker.moving svg{animation:wig .3s steps(2) infinite}
+@keyframes wig{50%{transform:translateY(-4px) rotate(2deg)}}
+/* decoration */
+.deco{position:absolute;pointer-events:none;line-height:0;opacity:.95}
+#petals{position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden}
+#petals i{position:absolute;top:-20px;width:10px;height:10px;opacity:.7;animation:fall linear infinite}
+@keyframes fall{to{transform:translate(60px,110vh) rotate(300deg)}}
+#ctl{position:fixed;right:12px;bottom:12px;z-index:30;display:none;gap:6px}
+#ctl.on{display:flex}
+#ctl button{background:var(--paper);border:3px solid var(--ink);box-shadow:3px 3px 0 var(--ink);padding:6px 10px;font-size:18px}
+#ctl button[aria-pressed=false]{opacity:.45}
+@media(max-width:720px){
+  .cols,.facts{grid-template-columns:1fr}
+  #nav{flex-direction:column;align-items:flex-start} #nav a{font-size:8px;padding:6px}
+  section.room{padding-top:130px}
+  .entry dl{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<header id="nav">
+  <span class="brand">Library of Learning</span>
+  <nav aria-label="Main menu"><ul id="navlist"></ul></nav>
+</header>
+
+<div id="petals" aria-hidden="true"></div>
+
+<!-- INTRO: the bookworm greets you before Home -->
+<section id="intro" class="room on">
+  <div class="worm bob" id="introworm"></div>
+  <h1>Welcome to the Library of Learning</h1>
+  <p>I’m your bookworm guide. Follow me inside to see what I learned from my field experience.</p>
+  <button class="btn" id="enter">Enter the library</button>
+  <p style="margin-top:20px;font-size:14px;margin-bottom:120px">Tip: this site has soft sound effects. You can switch them off anytime.</p>
+  <div class="introshelf" id="introshelf" aria-hidden="true"></div>
+</section>
+
+<!-- HOME (Welcome page) -->
+<section id="home" class="room">
+  <div class="mural">
+    <img src="images/mural.jpg" alt="Mural of my field experience" onerror="this.remove()">
+    <div class="ph">Put your mural image at <code>images/mural.jpg</code></div>
+    <div class="title">
+      <h1>[Portfolio Title]</h1>
+      <p>An Evidence of Learning Portfolio · [Course code, Semester, School Year]</p>
+    </div>
+  </div>
+
+  <div class="cols">
+    <div class="card px owner">
+      <h2>Hello, I’m [Your Name]</h2>
+      <p>[Year and program]. I am a future educator, and this library is my collection of what I observed and realized during my field experience. Write 3 to 4 personal, professional sentences here: who you are and why you chose to teach.</p>
+    </div>
+    <div class="card px">
+      <h2>Why this library exists</h2>
+      <p>This e-portfolio is my evidence of learning. It brings together the classes I observed, my discussions with peers, and the trends and issues I read about, with my reflections on each.</p>
+    </div>
+  </div>
+
+  <p class="cardlabel">LIBRARY CARD · FIELD EXPERIENCE</p>
+  <div class="facts" aria-label="Field experience highlights">
+    <div><b>[ # ]</b>classes observed</div>
+    <div><b>[ # ]</b>subjects and teachers</div>
+    <div><b>[ # ]</b>artifacts collected</div>
+  </div>
+
+  <div class="card px" style="margin-top:22px">
+    <h2>What’s inside</h2>
+    <ul class="contents">
+      <li><b>Class Observations</b><small>Summary of Classes · Observation Logs · Signature Stubs</small></li>
+      <li><b>Artifacts</b><small>Collection of artifacts, each with a description and reason for inclusion</small></li>
+      <li><b>Reflection</b><small>What I learned, theory and practice, open questions, and my plan for growth</small></li>
+    </ul>
+  </div>
+
+  <div class="how" id="how">
+    <h2>How to browse the library</h2>
+    <p>Read this first. It takes less than a minute.</p>
+    <ol>
+      <li>Find the <strong>bookshelf</strong> just below this box.</li>
+      <li>Click a <strong>numbered book</strong>. The bookworm will walk there and open it for you.</li>
+      <li>For the best flow, read in order: <strong>1 Class Observations, 2 Artifacts, 3 Reflection</strong>.</li>
+      <li>In every section, press <strong>Back</strong> to return, or use the <strong>menu at the top right</strong> to jump anywhere.</li>
+      <li>Use the buttons at the bottom right to turn <strong>sound effects and falling petals</strong> on or off.</li>
+    </ol>
+  </div>
+
+  <h2 style="margin-top:36px;font-size:14px">The bookshelf</h2>
+  <p class="quiet">SHHH · QUIET PLEASE<small>The bookworm is reading. Pick a book.</small></p>
+  <div id="shelf">
+    <div class="srow" data-call="CALL NO. 001" data-r="0"><button class="tile" data-go="obs"><span class="n">1</span><b>Class Observations</b><span class="s">Summary, logs, and signature stubs</span></button></div>
+    <div class="srow" data-call="CALL NO. 002" data-r="1"><button class="tile" data-go="artifacts"><span class="n">2</span><b>Artifacts</b><span class="s">Collection of artifacts</span></button></div>
+    <div class="srow" data-call="CALL NO. 003" data-r="2"><button class="tile" data-go="reflection"><span class="n">3</span><b>Reflection</b><span class="s">Reflective commentary</span></button></div>
+    <div id="floor"><span id="floortag">You are here: Home</span></div>
+    <div id="walker"></div>
+  </div>
+</section>
+
+<!-- CLASS OBSERVATIONS hub -->
+<section id="obs" class="room">
+  <div class="rhead px"><h1>Class Observations</h1><p>Choose where to start.</p></div>
+  <div class="stack">
+    <button class="cardbtn px" data-nav="summary"><h2>Summary of Classes</h2><p>All classes observed, by date, subject, teacher, section, and learning task.</p></button>
+    <button class="cardbtn px" data-nav="logs"><h2>Observation Logs</h2><p>A detailed entry for every observation.</p></button>
+    <button class="cardbtn px" data-nav="stubs"><h2>Signature Stubs</h2><p>Signed proof of attendance for each class.</p></button>
+  </div>
+  <div class="btns"><button class="btn" data-nav="home" data-shelf>← Back to the Shelf</button></div>
+</section>
+
+<section id="summary" class="room">
+  <div class="rhead px"><h1>Summary of Classes</h1><p>Class Observations</p></div>
+  <!-- Rubric: organize by date, subject, teacher, section, and learning task (LT), spread across the whole semester. -->
+  <div style="overflow-x:auto">
+  <table>
+    <thead><tr><th>Date</th><th>Subject</th><th>Teacher</th><th>Section</th><th>Learning task</th></tr></thead>
+    <tbody>
+      <tr><td>[Date]</td><td>[Subject]</td><td>[Teacher]</td><td>[Section]</td><td>[LT 1]</td></tr>
+      <tr><td>[Date]</td><td>[Subject]</td><td>[Teacher]</td><td>[Section]</td><td>[LT 2]</td></tr>
+    </tbody>
+  </table></div>
+  <div class="btns"><button class="btn" data-nav="obs">← Back to Class Observations</button><button class="btn" data-nav="home" data-shelf>Back to the Shelf</button></div>
+</section>
+
+<section id="logs" class="room">
+  <div class="rhead px"><h1>Observation Logs</h1><p>Class Observations</p></div>
+  <!-- Rubric: one detailed entry per observation, with every required component present. Copy an <article> for each class. -->
+  <article class="entry px">
+    <h3>Observation 1: [Subject, Date]</h3>
+    <dl>
+      <dt>Teacher and section</dt><dd>[ ]</dd>
+      <dt>Learning task</dt><dd>[ ]</dd>
+      <dt>What happened</dt><dd>[Classroom dynamics]</dd>
+      <dt>Instructional details</dt><dd>[Specific strategies, tools, student behavior]</dd>
+      <dt>Link to full log</dt><dd>[Link or embedded file]</dd>
+    </dl>
+  </article>
+  <div class="btns"><button class="btn" data-nav="obs">← Back to Class Observations</button><button class="btn" data-nav="home" data-shelf>Back to the Shelf</button></div>
+</section>
+
+<section id="stubs" class="room">
+  <div class="rhead px"><h1>Signature Stubs</h1><p>Class Observations</p></div>
+  <p>[One sentence on what these are, for example: signed stubs from each cooperating teacher as proof that I attended the class.]</p>
+  <div class="grid" id="stubgrid"></div>
+  <div class="btns"><button class="btn" data-nav="obs">← Back to Class Observations</button><button class="btn" data-nav="home" data-shelf>Back to the Shelf</button></div>
+</section>
+
+<!-- ARTIFACTS -->
+<section id="artifacts" class="room">
+  <div class="rhead px"><h1>Artifacts</h1><p>Collection of artifacts. Open one to read its description and why it is here.</p></div>
+  <div class="grid" id="artgrid"></div>
+  <div class="btns"><button class="btn" data-nav="home" data-shelf>← Back to the Shelf</button></div>
+</section>
+
+<section id="art" class="room detail">
+  <div class="rhead px"><h1 id="arttitle"></h1><p id="artcat"></p></div>
+  <div class="big" id="artimg"></div>
+  <div class="info px">
+    <h3>What it is</h3><p id="artwhat"></p>
+    <h3>Why it’s here</h3><p id="artwhy" style="margin-bottom:0"></p>
+  </div>
+  <div class="btns">
+    <button class="btn" id="artprev">← Previous</button>
+    <button class="btn" id="artnext">Next →</button>
+    <button class="btn" data-nav="artifacts">All Artifacts</button>
+    <button class="btn" data-nav="home" data-shelf>Back to the Shelf</button>
+  </div>
+</section>
+
+<!-- REFLECTION -->
+<section id="reflection" class="room">
+  <div class="rhead px"><h1>Reflection</h1><p>Reflective commentary</p></div>
+  <!-- Rubric: connect artifacts to observations and pedagogical theories, show critical thinking, state a plan for growth. -->
+  <article class="pillar px"><h2>What the artifacts taught me</h2><p>[Connect specific artifacts to your learning]</p></article>
+  <article class="pillar px"><h2>Theory meets practice</h2><p>[Cite pedagogical theories and tie them to what you saw]</p></article>
+  <article class="pillar px"><h2>Questions I’m still asking</h2><p>[Critical thinking and self-awareness]</p></article>
+  <article class="pillar px"><h2>The teacher I’m becoming</h2><p>[Vision for future professional development]</p></article>
+  <div class="btns"><button class="btn" data-nav="home" data-shelf>← Back to the Shelf</button></div>
+</section>
+
+<div id="ctl">
+  <button id="bSfx" aria-pressed="true" aria-label="Toggle sound effects" title="Sound effects">🔔</button>
+  <button id="bPetal" aria-pressed="true" aria-label="Toggle falling petals" title="Petals">🌸</button>
+</div>
+
+<script>
+/* ============ EDIT YOUR CONTENT HERE ============ */
+// Artifacts: add or remove items freely. Put images in /images (artifact1.jpg, artifact2.jpg, ...)
+const ARTS=[
+ {title:"[Artifact title]",cat:"[Category]",img:"images/artifact1.jpg",what:"[Description and where it came from]",why:"[Reason for inclusion]"},
+ {title:"[Artifact title]",cat:"[Category]",img:"images/artifact2.jpg",what:"[ ]",why:"[ ]"},
+ {title:"[Artifact title]",cat:"[Category]",img:"images/artifact3.jpg",what:"[ ]",why:"[ ]"},
+ {title:"[Artifact title]",cat:"[Category]",img:"images/artifact4.jpg",what:"[ ]",why:"[ ]"},
+ {title:"[Artifact title]",cat:"[Category]",img:"images/artifact5.jpg",what:"[ ]",why:"[ ]"},
+ {title:"[Artifact title]",cat:"[Category]",img:"images/artifact6.jpg",what:"[ ]",why:"[ ]"},
+ {title:"[Artifact title]",cat:"[Category]",img:"images/artifact7.jpg",what:"[ ]",why:"[ ]"},
+ {title:"[Artifact title]",cat:"[Category]",img:"images/artifact8.jpg",what:"[ ]",why:"[ ]"}
+];
+// Signature stubs: images/stub1.jpg, stub2.jpg, ...
+const STUBS=[
+ {img:"images/stub1.jpg",label:"[Subject, Date]"},
+ {img:"images/stub2.jpg",label:"[Subject, Date]"}
+];
+/* ================================================ */
+
+/* ---------- pixel sprites (edit these rows to redraw the bookworm or flower) ---------- */
+const SP={
+ worm:{pal:{o:'#5a4a42',g:'#bcd9a8',l:'#e4f1d6',b:'#7a5c4a',w:'#fffdf6',e:'#3b2f2a',p:'#f2a0b4',m:'#8a4a5a',S:'#c9b8e8',q:'#fff3d6',x:'#cdbb9d',r:'#d98a9b'},rows:[
+ "......oooooooo......",
+ "....ooggggggggoo....",
+ "...oggggggggggggo...",
+ "..obbbbbbggbbbbbbo..",
+ "..obwwwwbggbwwwwbo..",
+ "..obwweebggbwweebo..",
+ "..obwweebggbwweebo..",
+ "..obbbbbbggbbbbbbo..",
+ "..ogppggggggggppgo..",
+ "..ogggmggggggmgggo..",
+ "..oggggmmmmmmggggo..",
+ "...ooggggggggggoo...",
+ "....oSSSSSSSSSSo....",
+ "....oggggggggggo....",
+ "....oggllllllggo....",
+ "....oggllllllggo....",
+ "....oooooooooooo....",
+ "....oggllllllggo....",
+ "....oggllllllggo....",
+ "....oooooooooooo....",
+ "..oqqqqqqqooqqqqqqqo",
+ "..oqxxxxxqooqxxxxxqo",
+ "..oqqqqqqqooqqqqqqqo",
+ "..oqxxxxxqooqxxxxxqo",
+ ".orrrrrrrrrrrrrrrro.",
+ "..oooooooooooooooo.."]},
+ lamp:{pal:{y:'#f6d56a',a:'#7a5c4a'},rows:[
+ "..yyyyy..",".yyyyyyy.","yyyyyyyyy","....a....","....a....","....a....","..aaaaa.."]},
+ stack:{pal:{o:'#5a4a42',L:'#c9b8e8',P:'#f2a0b4',G:'#a9cf9b'},rows:[
+ "..oooooooo..","..oLLLLLLo..","..oooooooo..",".oooooooooo.",".oPPPPPPPPo.",".oooooooooo.","oooooooooooo","oGGGGGGGGGGo","oooooooooooo"]},
+ flower:{pal:{p:'#f2a0b4',y:'#f6d56a',g:'#7aa874'},rows:[
+ "..ppp..",".ppypp.",".pyyyp.",".ppypp.","..ppp..","...g...","..gg...","...g...","...g..."]}
+};
+function sprite(n,px){const s=SP[n],W=Math.max(...s.rows.map(r=>r.length));let r='';
+ s.rows.forEach((row,y)=>[...row].forEach((ch,x)=>{if(s.pal[ch])r+=`<rect x="${x}" y="${y}" width="1" height="1" fill="${s.pal[ch]}"/>`}));
+ return `<svg viewBox="0 0 ${W} ${s.rows.length}" width="${W*px}" height="${s.rows.length*px}" shape-rendering="crispEdges" aria-hidden="true">${r}</svg>`}
+document.getElementById('introworm').innerHTML=sprite('worm',8);
+const walker=document.getElementById('walker');walker.innerHTML=sprite('worm',3);
+
+/* ---------- build bookshelf decoration, artifact grid, stubs ---------- */
+const COLORS=['#f6d3d8','#d3e3c7','#e1d9f1','#f8e7a6','#e8c9b0','#c8dcec'];
+document.querySelectorAll('.srow').forEach((row,ri)=>{
+ const link=row.querySelector('.tile'),before=[6,2,9][ri],after=[4,8,3][ri];
+ const mk=()=>{const b=document.createElement('span');b.className='bk';
+  b.style.cssText=`--w:${14+Math.floor(Math.random()*14)}px;--h:${70+Math.floor(Math.random()*60)}px;--c:${COLORS[Math.floor(Math.random()*COLORS.length)]}`;return b};
+ for(let i=0;i<before;i++)row.insertBefore(mk(),link);
+ for(let i=0;i<after;i++)row.appendChild(mk());
+});
+const intro=document.getElementById('introshelf');
+for(let i=0;i<60;i++){const b=document.createElement('span');b.className='bk';
+ b.style.cssText=`--w:${16+Math.floor(Math.random()*16)}px;--h:${50+Math.floor(Math.random()*44)}px;--c:${COLORS[i%COLORS.length]}`;intro.appendChild(b)}
+const artgrid=document.getElementById('artgrid');
+ARTS.forEach((a,i)=>{const b=document.createElement('button');b.className='art px';b.dataset.nav='artifact-'+(i+1);
+ b.innerHTML=`<div class="img"><img src="${a.img}" alt="" onerror="this.remove()"><span>[Artifact image]</span></div><div class="txt"><span class="callno">CALL NO. A-${String(i+1).padStart(2,'0')}</span><span class="tag">${a.cat}</span><h3>Artifact ${i+1}: ${a.title}</h3></div>`;
+ artgrid.appendChild(b)});
+const stubgrid=document.getElementById('stubgrid');
+STUBS.forEach((s,i)=>{const d=document.createElement('article');d.className='stub px';
+ d.innerHTML=`<div class="img"><img src="${s.img}" alt="Signature stub ${i+1}" onerror="this.remove()"><span>[Stub image]</span></div><div class="txt"><b>Stub ${i+1}</b><br>${s.label}</div>`;
+ stubgrid.appendChild(d)});
+
+/* ---------- flower decoration in every page ---------- */
+document.querySelectorAll('section.room:not(#intro)').forEach(s=>{
+ [['left:8px;top:70px','lamp',0],['right:6px;top:70px;transform:scaleX(-1)','flower',60],['left:8px;bottom:20px','stack',0],['right:8px;bottom:20px;transform:scaleX(-1)','stack',0]].forEach(([pos,sp,h])=>{
+  const d=document.createElement('span');d.className='deco';d.style.cssText=pos+(h?';filter:hue-rotate('+h+'deg)':'');d.innerHTML=sprite(sp,5);s.appendChild(d)})});
+
+/* ---------- navigation ---------- */
+const MENU=[['home','Home'],['obs','Class Observations'],['artifacts','Artifacts'],['reflection','Reflection']];
+const GROUP={home:'home',obs:'obs',summary:'obs',logs:'obs',stubs:'obs',artifacts:'artifacts',art:'artifacts',reflection:'reflection'};
+const nav=document.getElementById('nav'),navlist=document.getElementById('navlist');
+MENU.forEach(([id,l])=>{const li=document.createElement('li');li.innerHTML=`<a href="#${id}" data-h="${id}">${l}</a>`;navlist.appendChild(li)});
+let entered=false,petalsOn=true,current='intro';
+const shelf=document.getElementById('shelf'),floor=document.getElementById('floor');
+
+function renderArt(n){const a=ARTS[n-1];
+ document.getElementById('arttitle').textContent=`Artifact ${n}: ${a.title}`;
+ document.getElementById('artcat').textContent=a.cat;
+ document.getElementById('artwhat').textContent=a.what;
+ document.getElementById('artwhy').textContent=a.why;
+ document.getElementById('artimg').innerHTML=`<img src="${a.img}" alt="${a.title}" onerror="this.remove()"><span>[Artifact image]</span>`;
+ const p=document.getElementById('artprev'),x=document.getElementById('artnext');
+ p.style.display=n>1?'':'none';x.style.display=n<ARTS.length?'':'none';
+ p.dataset.nav='artifact-'+(n-1);x.dataset.nav='artifact-'+(n+1)}
+
+function placeWalker(el,instant){
+ if(instant){walker.style.transition='none'}
+ else{walker.classList.add('moving');setTimeout(()=>walker.classList.remove('moving'),950)}
+ const s=shelf.getBoundingClientRect(),r=el.getBoundingClientRect();
+ walker.style.left=(r.left-s.left+r.width/2-walker.offsetWidth/2)+'px';
+ walker.style.top=(r.bottom-s.top-walker.offsetHeight-(el===floor?8:0))+'px';
+ if(instant){void walker.offsetWidth;walker.style.transition=''}}
+const homeSpot=()=>placeWalker(floor,true);
+
+function route(h,opts={}){
+ let id=h||'home';
+ const m=/^artifact-(\d+)$/.exec(id);
+ if(m){const n=+m[1];if(n>=1&&n<=ARTS.length){renderArt(n);id='art'}else id='artifacts'}
+ if(!document.getElementById(id)||id==='intro')id='home';
+ if(!entered)id='intro';
+ current=id;
+ document.querySelectorAll('section.room').forEach(s=>s.classList.toggle('on',s.id===id));
+ nav.classList.toggle('on',id!=='intro');
+ document.getElementById('ctl').classList.toggle('on',entered);
+ navlist.querySelectorAll('a').forEach(a=>a.classList.toggle('cur',a.dataset.h===GROUP[id]));
+ document.getElementById('petals').style.display=(id==='home'&&petalsOn)?'block':'none';
+ if(id==='home'){requestAnimationFrame(()=>{homeSpot();if(opts.shelf)shelf.scrollIntoView({behavior:'smooth',block:'center'});else window.scrollTo(0,0)})}
+ else window.scrollTo(0,0)}
+function navigate(h,opts){try{history.pushState(null,'','#'+h)}catch(e){}route(h,opts)}
+window.addEventListener('popstate',()=>route(location.hash.slice(1)));
+window.addEventListener('resize',()=>{if(current==='home')homeSpot()});
+
+document.addEventListener('click',e=>{
+ const g=e.target.closest('.tile[data-go]');
+ if(g){sfx('walk');placeWalker(g);setTimeout(()=>{sfx('page');navigate(g.dataset.go)},1000);return}
+ const n=e.target.closest('[data-nav]');
+ if(n){sfx('click');navigate(n.dataset.nav,{shelf:n.hasAttribute('data-shelf')});return}
+ const a=e.target.closest('#nav a');
+ if(a){e.preventDefault();sfx('click');navigate(a.dataset.h)}});
+
+/* ---------- sound effects (generated in code, no audio files needed) ---------- */
+let ctx,sfxOn=true;
+function tone(f,d=.1,type='square',v=.04,t0=0){if(!ctx)return;const o=ctx.createOscillator(),g=ctx.createGain(),t=ctx.currentTime+t0;
+ o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(ctx.destination);o.start(t);o.stop(t+d)}
+function sfx(k){if(!sfxOn)return;
+ if(k==='click')tone(880,.08);
+ if(k==='hover')tone(660,.04,'square',.02);
+ if(k==='walk')[0,1,2,3,4,5].forEach(i=>tone(400+(i%2)*80,.08,'square',.03,i*.15));
+ if(k==='page'){tone(520,.07,'triangle',.05);tone(780,.1,'triangle',.05,.07);tone(1047,.2,'triangle',.05,.16)}}
+document.addEventListener('mouseover',e=>{if(e.target.closest('.tile,.btn,.cardbtn,.art,#nav a'))sfx('hover')});
+function setPressed(id,on){document.getElementById(id).setAttribute('aria-pressed',on)}
+document.getElementById('bSfx').onclick=()=>{sfxOn=!sfxOn;setPressed('bSfx',sfxOn)};
+document.getElementById('bPetal').onclick=()=>{petalsOn=!petalsOn;setPressed('bPetal',petalsOn);
+ document.getElementById('petals').style.display=petalsOn&&current==='home'?'block':'none'};
+const pet=document.getElementById('petals');
+for(let i=0;i<14;i++){const p=document.createElement('i');p.style.cssText=`left:${Math.random()*100}%;animation-duration:${9+Math.random()*8}s;animation-delay:-${Math.random()*14}s;background:${['#f2a0b4','#e1d9f1','#f8e7a6'][i%3]}`;pet.appendChild(p)}
+
+/* ---------- enter ---------- */
+document.getElementById('enter').onclick=()=>{
+ ctx=new (window.AudioContext||window.webkitAudioContext)();entered=true;sfx('page');
+ const h=location.hash.slice(1);navigate(h&&h!=='intro'?h:'home')};
+</script>
+</body>
+</html>
